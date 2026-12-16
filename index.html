@@ -4,809 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abby's Collection | Your Local Marketplace</title>
-<meta name="description" content="Discover products from local shops in Mumbra. Shop online, choose delivery or pickup, and support local businesses.">
+<title>Abby's Collection | Local Marketplace</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root {
-  --blue: #1558b0;
-  --dark: #102b50;
-  --light: #f4f7fb;
-  --text: #202b3c;
-  --muted: #68768a;
-  --border: #e7ebf1;
-  --white: #fff;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#17233c}
+a{text-decoration:none;color:inherit}
+.topbar{background:#102c68;color:white;text-align:center;padding:9px;font-size:13px}
+header{background:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 2px 10px #0000000b}
+.logo{font-size:25px;font-weight:800;color:#103477}
+.logo span{color:#f49b26}
+.search{display:flex;flex:1;max-width:550px}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:7px 0 0 7px;outline:none}
+.search button{background:#123775;color:white;border:0;padding:0 20px;border-radius:0 7px 7px 0;cursor:pointer}
+.header-links{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:bold}
+.logout{border:0;background:#eef2fa;color:#153878;padding:10px 14px;border-radius:7px;cursor:pointer;font-weight:bold}
+nav{background:#fff;padding:13px 5%;display:flex;gap:27px;overflow-x:auto;border-top:1px solid #eee;font-size:14px;white-space:nowrap}
+nav a:hover{color:#f29b25}
+.hero{margin:25px auto;width:90%;max-width:1300px;background:linear-gradient(110deg,#102d68,#2457a6);color:white;border-radius:15px;padding:65px 7%;display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:300px}
+.hero h1{font-size:42px;max-width:580px;line-height:1.2;margin-bottom:17px}
+.hero p{font-size:16px;color:#e0eaff;line-height:1.7;margin-bottom:25px}
+.btn{display:inline-block;background:#f5a12c;color:#17233c;padding:13px 23px;border-radius:7px;font-weight:bold}
+.hero-art{font-size:105px}
+.container{width:90%;max-width:1300px;margin:40px auto}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.section-head h2{font-size:25px}
+.section-head a{color:#1b4c9c;font-weight:bold;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.category{background:white;padding:22px 10px;text-align:center;border-radius:12px;box-shadow:0 3px 15px #00000008;transition:.2s}
+.category:hover{transform:translateY(-4px)}
+.category .emoji{font-size:35px;margin-bottom:12px}
+.category h3{font-size:14px}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.promo{padding:28px;border-radius:13px;background:#e7efff;display:flex;justify-content:space-between;align-items:center;min-height:155px}
+.promo:nth-child(2){background:#fff0dc}
+.promo h3{font-size:21px;margin-bottom:10px}
+.promo p{font-size:14px;color:#58657b;margin-bottom:15px}
+.promo .emoji{font-size:55px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px #00000009}
+.product img{width:100%;height:190px;object-fit:cover;background:#eee}
+.product-info{padding:15px}
+.product-info h3{font-size:15px;margin-bottom:8px}
+.price{font-weight:bold;color:#123775;font-size:19px}
+.old{color:#999;text-decoration:line-through;font-size:13px;margin-left:7px}
+.product-info p{font-size:12px;color:#7b8495;margin:8px 0}
+.add{width:100%;border:0;background:#123775;color:white;padding:11px;border-radius:6px;margin-top:10px;cursor:pointer;font-weight:bold}
+.shops{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shop{background:white;border-radius:12px;padding:24px;display:flex;gap:17px;align-items:center}
+.shop .emoji{font-size:40px}
+.shop h3{font-size:16px;margin-bottom:6px}
+.shop p{color:#7a8494;font-size:13px}
+.seller{background:#102e6d;color:white;padding:45px 7%;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.seller h2{font-size:27px;margin-bottom:12px}
+.seller p{color:#dce6ff;line-height:1.6}
+footer{background:#0b1d42;color:white;padding:40px 5%;margin-top:50px}
+.footer-inner{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{color:#c6d1e7;font-size:13px;margin-top:12px}
+footer a{color:#dce6ff}
+.notice{text-align:center;color:#888;font-size:12px;margin-top:20px}
+@media(max-width:900px){
+.categories{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:34px}
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  color:var(--text);
-  background:#fff;
-}
-a { text-decoration:none; color:inherit; }
-button, input { font:inherit; }
-.container { width:min(1200px, 92%); margin:auto; }
-
-/* Announcement */
-.announcement {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:9px 12px;
-  font-size:12px;
-  letter-spacing:.2px;
-}
-
-/* Header */
-.header {
-  background:white;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:20;
-}
-.header-main {
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  gap:28px;
-}
-.logo {
-  font-size:25px;
-  font-weight:800;
-  color:var(--blue);
-  white-space:nowrap;
-  letter-spacing:-1px;
-}
-.logo span { color:var(--dark); }
-.search {
-  flex:1;
-  display:flex;
-  height:44px;
-  background:#f5f7fa;
-  border:1px solid #e1e6ed;
-  border-radius:7px;
-  overflow:hidden;
-}
-.search input {
-  flex:1;
-  border:0;
-  outline:0;
-  background:transparent;
-  padding:0 15px;
-  min-width:0;
-}
-.search button {
-  border:0;
-  background:var(--blue);
-  color:white;
-  padding:0 22px;
-  cursor:pointer;
-}
-.header-links {
-  display:flex;
-  align-items:center;
-  gap:22px;
-  font-size:13px;
-  font-weight:600;
-}
-.header-links a { white-space:nowrap; }
-.header-links a:hover { color:var(--blue); }
-.mobile-menu { display:none; }
-
-/* Categories nav */
-.category-nav {
-  border-bottom:1px solid var(--border);
-  background:white;
-}
-.category-nav .container {
-  display:flex;
-  align-items:center;
-  gap:30px;
-  overflow-x:auto;
-  white-space:nowrap;
-  padding-top:13px;
-  padding-bottom:13px;
-  scrollbar-width:none;
-  font-size:13px;
-  font-weight:600;
-}
-.category-nav a:hover { color:var(--blue); }
-
-/* Hero */
-.hero-wrap { background:#f1f6fd; padding:28px 0; }
-.hero {
-  min-height:370px;
-  background:linear-gradient(110deg,#102f5b 0%,#1558b0 65%,#3981d2 100%);
-  border-radius:13px;
-  overflow:hidden;
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  color:white;
-}
-.hero-content { padding:50px 55px; }
-.eyebrow {
-  display:inline-block;
-  background:#ffffff20;
-  border:1px solid #ffffff40;
-  padding:8px 13px;
-  border-radius:30px;
-  font-size:12px;
-  margin-bottom:20px;
-}
-.hero h1 {
-  font-size:43px;
-  line-height:1.15;
-  letter-spacing:-1.5px;
-  max-width:550px;
-  margin-bottom:16px;
-}
-.hero p {
-  color:#e0ebfa;
-  font-size:15px;
-  line-height:1.7;
-  max-width:470px;
-  margin-bottom:26px;
-}
-.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
-.btn {
-  display:inline-block;
-  padding:13px 21px;
-  border-radius:6px;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
-}
-.btn-white { background:white; color:var(--dark); }
-.btn-outline { border:1px solid #ffffff9c; color:white; }
-.btn:hover { transform:translateY(-2px); }
-.hero-art {
-  height:100%;
-  min-height:340px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-}
-.hero-art img {
-  width:100%;
-  max-width:450px;
-  height:300px;
-  object-fit:cover;
-  border-radius:12px;
-  box-shadow:0 20px 45px #071b3d55;
-}
-
-/* General sections */
-.section { padding:48px 0; }
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-bottom:23px;
-}
-.section-head h2 {
-  font-size:24px;
-  letter-spacing:-.5px;
-  color:var(--dark);
-}
-.section-head p { color:var(--muted); font-size:13px; margin-top:7px; }
-.view-all { color:var(--blue); font-size:13px; font-weight:700; }
-
-/* Categories */
-.categories {
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:16px;
-}
-.category-card {
-  text-align:center;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:18px 10px;
-  transition:.2s;
-  background:white;
-}
-.category-card:hover {
-  border-color:#a9c6ed;
-  transform:translateY(-3px);
-  box-shadow:0 8px 20px #17365b0d;
-}
-.category-icon {
-  width:75px;
-  height:75px;
-  margin:0 auto 13px;
-  border-radius:50%;
-  background:#edf4fd;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:32px;
-}
-.category-card h3 { font-size:13px; }
-
-/* Promo strip */
-.promo {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:32px;
-}
-.promo-card {
-  border-radius:10px;
-  padding:25px 28px;
-  min-height:150px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  overflow:hidden;
-}
-.promo-card:first-child { background:#eaf2ff; }
-.promo-card:last-child { background:#edf6f1; }
-.promo-card h3 { font-size:20px; color:var(--dark); margin-bottom:8px; }
-.promo-card p { font-size:13px; color:var(--muted); line-height:1.5; }
-.promo-card .emoji { font-size:48px; }
-
-/* Products */
-.product-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
-.product-card {
-  border:1px solid var(--border);
-  border-radius:9px;
-  overflow:hidden;
-  background:white;
-  transition:.2s;
-}
-.product-card:hover {
-  box-shadow:0 9px 25px #102b5012;
-  transform:translateY(-3px);
-}
-.product-image {
-  height:205px;
-  background:#f4f6f9;
-  position:relative;
-  overflow:hidden;
-}
-.product-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.product-tag {
-  position:absolute;
-  top:12px;
-  left:12px;
-  background:#e8f2ff;
-  color:var(--blue);
-  font-size:10px;
-  padding:6px 9px;
-  border-radius:4px;
-  font-weight:700;
-}
-.product-info { padding:14px; }
-.shop-name { color:var(--muted); font-size:11px; margin-bottom:7px; }
-.product-info h3 {
-  font-size:14px;
-  line-height:1.4;
-  margin-bottom:9px;
-}
-.price { font-size:17px; font-weight:800; color:var(--dark); }
-.price small {
-  font-size:11px;
-  color:#8993a2;
-  font-weight:400;
-  text-decoration:line-through;
-  margin-left:5px;
-}
-.product-bottom {
-  border-top:1px solid var(--border);
-  margin-top:12px;
-  padding-top:11px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:11px;
-  color:var(--muted);
-}
-.product-bottom a { color:var(--blue); font-weight:700; }
-
-/* Local shops */
-.shop-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.shop-card {
-  border:1px solid var(--border);
-  border-radius:9px;
-  overflow:hidden;
-  background:white;
-}
-.shop-cover { height:155px; background:#edf2f8; }
-.shop-cover img { width:100%; height:100%; object-fit:cover; }
-.shop-info { padding:17px; }
-.shop-info h3 { font-size:16px; margin-bottom:6px; }
-.shop-info p { color:var(--muted); font-size:12px; line-height:1.5; }
-.shop-info a {
-  display:inline-block;
-  color:var(--blue);
-  font-weight:700;
-  font-size:12px;
-  margin-top:13px;
-}
-
-/* Benefits */
-.benefits {
-  background:var(--light);
-  padding:38px 0;
-}
-.benefit-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:20px;
-}
-.benefit { display:flex; gap:13px; align-items:flex-start; }
-.benefit-icon {
-  background:white;
-  border:1px solid var(--border);
-  width:43px;
-  height:43px;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:20px;
-  flex-shrink:0;
-}
-.benefit h3 { font-size:13px; margin:3px 0 6px; }
-.benefit p { color:var(--muted); font-size:11px; line-height:1.5; }
-
-/* Seller CTA */
-.seller-cta {
-  background:var(--dark);
-  color:white;
-  border-radius:12px;
-  padding:38px 42px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.seller-cta h2 { font-size:25px; margin-bottom:9px; }
-.seller-cta p { color:#c6d5e9; font-size:13px; line-height:1.6; }
-
-/* Footer */
-footer { background:#0b1e36; color:white; margin-top:50px; }
-.footer-main {
-  display:grid;
-  grid-template-columns:1.5fr 1fr 1fr 1fr;
-  gap:35px;
-  padding:45px 0;
-}
-.footer-brand { font-size:23px; font-weight:800; margin-bottom:13px; }
-.footer-brand span { color:#6ca9f4; }
-.footer-about { color:#aebed2; font-size:12px; line-height:1.8; max-width:280px; }
-.footer-col h4 { font-size:13px; margin-bottom:17px; }
-.footer-col a {
-  display:block;
-  color:#aebed2;
-  font-size:12px;
-  margin-bottom:12px;
-}
-.footer-col a:hover { color:white; }
-.footer-bottom {
-  border-top:1px solid #ffffff20;
-  padding:18px 0;
-  color:#aebed2;
-  font-size:11px;
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-}
-
-/* Responsive */
-@media(max-width:900px) {
-  .header-main { gap:15px; }
-  .header-links { gap:12px; }
-  .categories { grid-template-columns:repeat(3,1fr); }
-  .product-grid { grid-template-columns:repeat(2,1fr); }
-  .benefit-grid { grid-template-columns:repeat(2,1fr); }
-  .hero h1 { font-size:35px; }
-}
-@media(max-width:600px) {
-  .announcement { font-size:10px; }
-  .header-main {
-    min-height:auto;
-    padding:13px 0;
-    flex-wrap:wrap;
-    gap:12px;
-  }
-  .logo { font-size:22px; }
-  .header-links { margin-left:auto; gap:13px; font-size:11px; }
-  .header-links .hide-mobile { display:none; }
-  .search { order:3; flex-basis:100%; height:41px; }
-  .search button { padding:0 15px; }
-  .category-nav .container { gap:22px; font-size:12px; }
-  .hero { grid-template-columns:1fr; }
-  .hero-content { padding:35px 25px 15px; }
-  .hero h1 { font-size:34px; }
-  .hero-art { min-height:220px; padding:15px 25px 25px; }
-  .hero-art img { height:190px; }
-  .section { padding:35px 0; }
-  .section-head h2 { font-size:21px; }
-  .categories { grid-template-columns:repeat(3,1fr); gap:10px; }
-  .category-card { padding:14px 5px; }
-  .category-icon { width:58px; height:58px; font-size:25px; }
-  .category-card h3 { font-size:11px; }
-  .promo { grid-template-columns:1fr; gap:12px; }
-  .promo-card { min-height:125px; padding:20px; }
-  .promo-card h3 { font-size:17px; }
-  .product-grid { gap:11px; }
-  .product-image { height:155px; }
-  .product-info { padding:10px; }
-  .product-info h3 { font-size:12px; }
-  .price { font-size:15px; }
-  .shop-grid { grid-template-columns:1fr; }
-  .benefit-grid { gap:20px 12px; }
-  .benefit { gap:9px; }
-  .benefit h3 { font-size:12px; }
-  .benefit p { font-size:10px; }
-  .seller-cta { padding:28px 22px; flex-direction:column; align-items:flex-start; }
-  .seller-cta h2 { font-size:21px; }
-  .footer-main { grid-template-columns:1fr 1fr; gap:27px 18px; }
-  .footer-main > div:first-child { grid-column:1/-1; }
-  .footer-bottom { flex-direction:column; }
+@media(max-width:600px){
+header{padding:14px 5%}
+.logo{font-size:21px}
+.header-links{gap:10px;font-size:12px}
+.hero{padding:35px 7%;min-height:250px}
+.hero h1{font-size:29px}
+.hero-art{font-size:65px}
+.container{margin:30px auto}
+.categories{grid-template-columns:repeat(2,1fr)}
+.promo-grid,.shops{grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product img{height:140px}
+.product-info{padding:10px}
+.product-info h3{font-size:13px}
+.seller{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
 
 <body>
 
-<div class="announcement">
-  Discover Mumbra's local shops — all in one place!
+<div class="topbar">Discover your favourite local shops – all in one place!</div>
+
+<header>
+<a href="index.html" class="logo">Abby's <span>Collection</span></a>
+
+<form class="search" action="shop.html">
+<input type="search" name="q" placeholder="Search products, brands and shops...">
+<button type="submit">Search</button>
+</form>
+
+<div class="header-links">
+<a href="orders.html">My Orders</a>
+<a href="cart.html">🛒 Cart</a>
+<button class="logout" onclick="logoutUser()">Logout</button>
 </div>
-
-<header class="header">
-  <div class="container header-main">
-    <a href="index.html" class="logo">Abby's <span>Collection</span></a>
-
-    <form class="search" action="shop.html" method="GET">
-      <input type="search" name="q" placeholder="Search for products, shops and more...">
-      <button type="submit">Search</button>
-    </form>
-
-    <div class="header-links">
-      <a href="login.html">👤 <span class="hide-mobile">Account</span></a>
-      <a href="orders.html">📦 <span class="hide-mobile">Orders</span></a>
-      <a href="cart.html">🛒 <span class="hide-mobile">Cart</span></a>
-    </div>
-  </div>
 </header>
 
-<nav class="category-nav">
-  <div class="container">
-    <a href="shop.html">All Products</a>
-    <a href="shop.html?category=fashion">Fashion</a>
-    <a href="shop.html?category=electronics">Electronics</a>
-    <a href="shop.html?category=home">Home & Kitchen</a>
-    <a href="shop.html?category=beauty">Beauty</a>
-    <a href="shop.html?category=footwear">Footwear</a>
-    <a href="shops.html">Local Shops</a>
-    <a href="sell-with-us.html">Sell With Us</a>
-  </div>
+<nav>
+<a href="shop.html">All Products</a>
+<a href="shop.html?category=Fashion">Fashion</a>
+<a href="shop.html?category=Electronics">Electronics</a>
+<a href="shop.html?category=Home">Home & Living</a>
+<a href="shop.html?category=Beauty">Beauty</a>
+<a href="shop.html?category=Footwear">Footwear</a>
+<a href="shops.html">Local Shops</a>
+<a href="sell-with-us.html">Sell With Us</a>
 </nav>
 
-<main>
-
-<!-- HERO -->
-<section class="hero-wrap">
-  <div class="container">
-    <div class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">YOUR LOCAL MARKETPLACE</span>
-        <h1>Your Favourite Local Shops, Now Online.</h1>
-        <p>
-          Discover products from shops around Mumbra.
-          Shop from local sellers, place your order online
-          and choose delivery or store pickup.
-        </p>
-        <div class="hero-actions">
-          <a href="shop.html" class="btn btn-white">Start Shopping →</a>
-          <a href="shops.html" class="btn btn-outline">Explore Local Shops</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=85" alt="Online shopping">
-      </div>
-    </div>
-  </div>
+<section class="hero">
+<div>
+<h1>Your Favourite Local Shops, Now Online.</h1>
+<p>Discover products from local shops around Mumbra. Shop conveniently, support local businesses and get more choices in one place.</p>
+<a href="shop.html" class="btn">Explore Products →</a>
+</div>
+<div class="hero-art">🛍️</div>
 </section>
 
-<!-- CATEGORIES -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Shop by Category</h2>
-        <p>Explore different products in one marketplace.</p>
-      </div>
-      <a href="shop.html" class="view-all">View all →</a>
-    </div>
+<main class="container">
 
-    <div class="categories">
-      <a href="shop.html?category=fashion" class="category-card">
-        <div class="category-icon">👕</div>
-        <h3>Fashion</h3>
-      </a>
-      <a href="shop.html?category=electronics" class="category-card">
-        <div class="category-icon">📱</div>
-        <h3>Electronics</h3>
-      </a>
-      <a href="shop.html?category=home" class="category-card">
-        <div class="category-icon">🏠</div>
-        <h3>Home & Kitchen</h3>
-      </a>
-      <a href="shop.html?category=beauty" class="category-card">
-        <div class="category-icon">💄</div>
-        <h3>Beauty</h3>
-      </a>
-      <a href="shop.html?category=footwear" class="category-card">
-        <div class="category-icon">👟</div>
-        <h3>Footwear</h3>
-      </a>
-      <a href="shop.html?category=grocery" class="category-card">
-        <div class="category-icon">🛍️</div>
-        <h3>Daily Essentials</h3>
-      </a>
-    </div>
-
-    <div class="promo">
-      <div class="promo-card">
-        <div>
-          <h3>Shop Local. Shop Easy.</h3>
-          <p>Find products from shops around your neighbourhood.</p>
-        </div>
-        <div class="emoji">🏬</div>
-      </div>
-      <div class="promo-card">
-        <div>
-          <h3>Are You a Shop Owner?</h3>
-          <p>Bring your shop online and reach more customers.</p>
-        </div>
-        <div class="emoji">📈</div>
-      </div>
-    </div>
-  </div>
+<section>
+<div class="section-head">
+<h2>Shop by Category</h2>
+<a href="shop.html">View All →</a>
+</div>
+<div class="categories">
+<a class="category" href="shop.html?category=Fashion"><div class="emoji">👕</div><h3>Fashion</h3></a>
+<a class="category" href="shop.html?category=Electronics"><div class="emoji">📱</div><h3>Electronics</h3></a>
+<a class="category" href="shop.html?category=Home"><div class="emoji">🏠</div><h3>Home & Living</h3></a>
+<a class="category" href="shop.html?category=Beauty"><div class="emoji">💄</div><h3>Beauty</h3></a>
+<a class="category" href="shop.html?category=Footwear"><div class="emoji">👟</div><h3>Footwear</h3></a>
+<a class="category" href="shop.html?category=Grocery"><div class="emoji">🛒</div><h3>Grocery</h3></a>
+</div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="section" style="background:#f8fafd;">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Featured Products</h2>
-        <p>Discover products from our marketplace.</p>
-      </div>
-      <a href="shop.html" class="view-all">Explore products →</a>
-    </div>
-
-    <div class="product-grid">
-      <article class="product-card">
-        <div class="product-image">
-          <span class="product-tag">Featured</span>
-          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Wrist watch">
-        </div>
-        <div class="product-info">
-          <div class="shop-name">Marketplace product</div>
-          <h3>Classic Everyday Watch</h3>
-          <div class="price">₹799 <small>₹999</small></div>
-          <div class="product-bottom">
-            <span>Local seller</span>
-            <a href="shop.html">View product →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="product-image">
-          <span class="product-tag">Popular</span>
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Sports shoes">
-        </div>
-        <div class="product-info">
-          <div class="shop-name">Marketplace product</div>
-          <h3>Everyday Sports Shoes</h3>
-          <div class="price">₹1,299 <small>₹1,599</small></div>
-          <div class="product-bottom">
-            <span>Local seller</span>
-            <a href="shop.html">View product →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="product-image">
-          <span class="product-tag">New Arrival</span>
-          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Headphones">
-        </div>
-        <div class="product-info">
-          <div class="shop-name">Marketplace product</div>
-          <h3>Wireless Headphones</h3>
-          <div class="price">₹999 <small>₹1,299</small></div>
-          <div class="product-bottom">
-            <span>Local seller</span>
-            <a href="shop.html">View product →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <div class="product-image">
-          <span class="product-tag">Featured</span>
-          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" alt="Handbag">
-        </div>
-        <div class="product-info">
-          <div class="shop-name">Marketplace product</div>
-          <h3>Classic Daily Handbag</h3>
-          <div class="price">₹699 <small>₹899</small></div>
-          <div class="product-bottom">
-            <span>Local seller</span>
-            <a href="shop.html">View product →</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <p style="font-size:11px;color:#8993a2;margin-top:15px;">
-      Sample products shown for design preview. Actual products and prices will appear when sellers list their products.
-    </p>
-  </div>
+<section style="margin-top:45px">
+<div class="section-head"><h2>Discover More</h2></div>
+<div class="promo-grid">
+<div class="promo">
+<div><h3>Shop Local, Shop Smart</h3><p>Explore products from neighbourhood stores.</p><a href="shops.html" class="btn">Find Shops</a></div>
+<div class="emoji">🏬</div>
+</div>
+<div class="promo">
+<div><h3>Bring Your Shop Online</h3><p>Reach more customers with Abby's Collection.</p><a href="sell-with-us.html" class="btn">Start Selling</a></div>
+<div class="emoji">📦</div>
+</div>
+</div>
 </section>
 
-<!-- LOCAL SHOPS -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Discover Local Shops</h2>
-        <p>Explore businesses from your neighbourhood.</p>
-      </div>
-      <a href="shops.html" class="view-all">View all shops →</a>
-    </div>
+<section style="margin-top:45px">
+<div class="section-head">
+<h2>Featured Products</h2>
+<a href="shop.html">View All →</a>
+</div>
+<div class="products">
 
-    <div class="shop-grid">
-      <article class="shop-card">
-        <div class="shop-cover">
-          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80" alt="Clothing store">
-        </div>
-        <div class="shop-info">
-          <h3>Fashion & Clothing</h3>
-          <p>Discover clothing and fashion products from local sellers.</p>
-          <a href="shops.html">Explore shops →</a>
-        </div>
-      </article>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watch">
+<div class="product-info">
+<h3>Classic Everyday Watch</h3>
+<span class="price">₹799</span><span class="old">₹1,199</span>
+<p>Fashion • Sample preview</p>
+<button class="add" onclick="addToCart(1,'Classic Everyday Watch',799,'Fashion','https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600')">Add to Cart</button>
+</div>
+</div>
 
-      <article class="shop-card">
-        <div class="shop-cover">
-          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="Retail store">
-        </div>
-        <div class="shop-info">
-          <h3>Electronics & Gadgets</h3>
-          <p>Explore gadgets and everyday electronic essentials.</p>
-          <a href="shops.html">Explore shops →</a>
-        </div>
-      </article>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Shoes">
+<div class="product-info">
+<h3>Sports Shoes</h3>
+<span class="price">₹1,299</span>
+<p>Footwear • Sample preview</p>
+<button class="add" onclick="addToCart(2,'Sports Shoes',1299,'Footwear','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600')">Add to Cart</button>
+</div>
+</div>
 
-      <article class="shop-card">
-        <div class="shop-cover">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Home products">
-        </div>
-        <div class="shop-info">
-          <h3>Home & Lifestyle</h3>
-          <p>Find useful products for your home and everyday life.</p>
-          <a href="shops.html">Explore shops →</a>
-        </div>
-      </article>
-    </div>
-  </div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones">
+<div class="product-info">
+<h3>Wireless Headphones</h3>
+<span class="price">₹999</span>
+<p>Electronics • Sample preview</p>
+<button class="add" onclick="addToCart(3,'Wireless Headphones',999,'Electronics','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600" alt="Handbag">
+<div class="product-info">
+<h3>Classic Handbag</h3>
+<span class="price">₹699</span>
+<p>Fashion • Sample preview</p>
+<button class="add" onclick="addToCart(4,'Classic Handbag',699,'Fashion','https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+<p class="notice">These are demo products for website preview. Real shop listings will appear after seller onboarding.</p>
 </section>
 
-<!-- BENEFITS -->
-<section class="benefits">
-  <div class="container">
-    <div class="benefit-grid">
-      <div class="benefit">
-        <div class="benefit-icon">🏪</div>
-        <div>
-          <h3>Local Marketplace</h3>
-          <p>Discover shops and sellers from around Mumbra.</p>
-        </div>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">💳</div>
-        <div>
-          <h3>Flexible Payments</h3>
-          <p>Online payment and COD options, where available.</p>
-        </div>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">🚚</div>
-        <div>
-          <h3>Delivery or Pickup</h3>
-          <p>Choose the available fulfilment option offered by the shop.</p>
-        </div>
-      </div>
-      <div class="benefit">
-        <div class="benefit-icon">🤝</div>
-        <div>
-          <h3>Support Local Sellers</h3>
-          <p>Help neighbourhood businesses grow online.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section style="margin-top:45px">
+<div class="section-head">
+<h2>Discover Local Shops</h2>
+<a href="shops.html">Explore Shops →</a>
+</div>
+<div class="shops">
+<a href="shops.html" class="shop"><div class="emoji">👗</div><div><h3>Fashion Stores</h3><p>Clothing, accessories & more</p></div></a>
+<a href="shops.html" class="shop"><div class="emoji">📱</div><div><h3>Electronics Stores</h3><p>Gadgets & accessories</p></div></a>
+<a href="shops.html" class="shop"><div class="emoji">🏠</div><div><h3>Home Stores</h3><p>Decor & everyday essentials</p></div></a>
+</div>
 </section>
 
-<!-- SELLER CTA -->
-<section class="section">
-  <div class="container">
-    <div class="seller-cta">
-      <div>
-        <h2>Take Your Shop Online with Abby's Collection</h2>
-        <p>Register your shop, list your products and connect with customers across Mumbra.</p>
-      </div>
-      <a href="sell-with-us.html" class="btn btn-white">Start Selling →</a>
-    </div>
-  </div>
+<section style="margin-top:45px">
+<div class="seller">
+<div>
+<h2>Are you a local shop owner?</h2>
+<p>Bring your business online, showcase your products and connect with customers through Abby's Collection.</p>
+</div>
+<a href="sell-with-us.html" class="btn">Become a Seller →</a>
+</div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
 <footer>
-  <div class="container">
-    <div class="footer-main">
-      <div>
-        <div class="footer-brand">Abby's <span>Collection</span></div>
-        <p class="footer-about">
-          Your local marketplace. Discover products, explore neighbourhood shops
-          and support local businesses — all in one place.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="shop.html">All Products</a>
-        <a href="shops.html">Local Shops</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Customer Service</h4>
-        <a href="orders.html">My Orders</a>
-        <a href="cart.html">Shopping Cart</a>
-        <a href="faq.html">FAQs</a>
-        <a href="contact.html">Help & Support</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>For Sellers</h4>
-        <a href="sell-with-us.html">Sell With Us</a>
-        <a href="seller-dashboard.html">Seller Dashboard</a>
-        <a href="contact.html">Seller Support</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 Abby's Collection. All rights reserved.</span>
-      <span>Made for local shopping in Mumbra.</span>
-    </div>
-  </div>
+<div class="footer-inner">
+<div>
+<div class="logo" style="color:white">Abby's <span>Collection</span></div>
+<p>Your local marketplace. Shop local, grow local.</p>
+</div>
+<div>
+<strong>Explore</strong>
+<p><a href="shop.html">All Products</a></p>
+<p><a href="shops.html">Local Shops</a></p>
+<p><a href="cart.html">Shopping Cart</a></p>
+</div>
+<div>
+<strong>For Sellers</strong>
+<p><a href="sell-with-us.html">Sell With Us</a></p>
+<p><a href="seller-dashboard.html">Seller Dashboard</a></p>
+</div>
+<div>
+<strong>Account</strong>
+<p><a href="orders.html">My Orders</a></p>
+<p><a href="#" onclick="logoutUser()">Logout</a></p>
+</div>
+</div>
+<p style="text-align:center;margin-top:30px">© 2026 Abby's Collection. All rights reserved.</p>
 </footer>
+
+<script>
+function addToCart(id,name,price,category,image){
+  let cart=JSON.parse(localStorage.getItem("abbysCart")||"[]");
+  const existing=cart.find(item=>item.id===id);
+  if(existing){existing.quantity=(existing.quantity||1)+1;}
+  else{
+    cart.push({
+      id:id,
+      name:name,
+      price:price,
+      category:category,
+      image:image,
+      quantity:1
+    });
+  }
+  localStorage.setItem("abbysCart",JSON.stringify(cart));
+  alert(name+" added to cart!");
+}
+</script>
+
+<!-- Login protection and persistent session -->
 <script src="auth.js"></script>
+
 </body>
 </html>
