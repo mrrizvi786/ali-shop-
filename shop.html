@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All Products | Abby's Collection</title>
+<style>
+:root{--blue:#1558b0;--dark:#102b50;--light:#f4f7fb;--text:#202b3c;--muted:#718096;--border:#e6ebf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.container{width:min(1200px,94%);margin:auto}
+.top{background:var(--dark);color:white;text-align:center;padding:9px;font-size:12px}
+header{border-bottom:1px solid var(--border);background:white}
+.header{display:flex;align-items:center;gap:25px;padding:17px 0}
+.logo{font-size:24px;font-weight:800;color:var(--blue);white-space:nowrap}
+.logo span{color:var(--dark)}
+.search{display:flex;flex:1;height:43px;background:#f4f6f9;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 14px}
+.search button{background:var(--blue);color:white;border:0;padding:0 20px;cursor:pointer}
+.header-links{display:flex;gap:20px;font-size:13px;font-weight:bold}
+nav{border-bottom:1px solid var(--border);overflow:auto}
+nav .container{display:flex;gap:28px;padding:13px 0;white-space:nowrap;font-size:13px;font-weight:600}
+nav a:hover{color:var(--blue)}
+.breadcrumb{font-size:12px;color:var(--muted);padding:22px 0}
+.page-title{margin-bottom:22px}
+.page-title h1{font-size:27px;color:var(--dark);margin-bottom:7px}
+.page-title p{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:25px;margin-bottom:60px}
+.sidebar{border:1px solid var(--border);border-radius:8px;padding:20px;height:max-content}
+.sidebar h3{font-size:15px;margin-bottom:17px}
+.filter-group{padding:17px 0;border-top:1px solid var(--border)}
+.filter-group h4{font-size:13px;margin-bottom:13px}
+.filter-group label{display:flex;gap:9px;align-items:center;font-size:12px;color:#536174;margin:11px 0;cursor:pointer}
+.filter-group input{accent-color:var(--blue)}
+.price-inputs{display:flex;gap:7px}
+.price-inputs input{width:50%;min-width:0;border:1px solid var(--border);padding:9px;border-radius:5px;font-size:12px}
+.apply{margin-top:9px;background:var(--blue);color:white;border:0;border-radius:5px;padding:9px 12px;width:100%;cursor:pointer;font-size:12px}
+.clear{background:none;border:0;color:var(--blue);font-size:12px;cursor:pointer;margin-top:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;padding:13px;background:#f7f9fc;border:1px solid var(--border);border-radius:7px}
+.toolbar span{font-size:12px;color:var(--muted)}
+.toolbar select{border:1px solid var(--border);border-radius:5px;background:white;padding:9px;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:.2s;background:white}
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px #102b5012}
+.product-img{height:205px;background:#f3f5f8;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:#e8f2ff;color:var(--blue);font-size:10px;font-weight:bold;padding:6px 9px;border-radius:4px}
+.product-info{padding:13px}
+.seller{font-size:11px;color:var(--muted);margin-bottom:7px}
+.product h3{font-size:14px;line-height:1.4;min-height:38px;margin-bottom:8px}
+.price{font-size:17px;font-weight:bold;color:var(--dark)}
+.old-price{font-size:11px;color:#98a1ad;text-decoration:line-through;font-weight:normal;margin-left:5px}
+.delivery{font-size:11px;color:#718096;margin-top:8px}
+.add{margin-top:13px;width:100%;border:0;border-radius:5px;padding:10px;background:var(--blue);color:white;font-size:12px;font-weight:bold;cursor:pointer}
+.add:hover{background:#10478f}
+.empty{grid-column:1/-1;text-align:center;padding:60px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:8px}
+.empty h3{color:var(--dark);margin-bottom:8px}
+footer{background:#0b1e36;color:white;padding:35px 0;margin-top:30px}
+.footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#afbed1;font-size:12px;margin-top:9px}
+footer a{font-size:12px;color:#afbed1}
+@media(max-width:850px){.layout{grid-template-columns:190px 1fr}.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .header{flex-wrap:wrap;gap:12px}
+ .logo{font-size:21px}
+ .header-links{margin-left:auto;gap:12px;font-size:11px}
+ .search{flex-basis:100%;order:3}
+ nav .container{gap:20px}
+ .layout{grid-template-columns:1fr}
+ .sidebar{padding:15px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-img{height:145px}
+ .product-info{padding:10px}
+ .product h3{font-size:12px}
+ .price{font-size:15px}
+ .toolbar{align-items:flex-start;flex-direction:column}
+ .page-title h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">Discover local shops and products around Mumbra</div>
+
+<header>
+ <div class="container header">
+  <a href="index.html" class="logo">Abby's <span>Collection</span></a>
+  <form class="search" id="searchForm">
+   <input id="searchInput" type="search" placeholder="Search products, brands and shops...">
+   <button type="submit">Search</button>
+  </form>
+  <div class="header-links">
+   <a href="login.html">👤 Account</a>
+   <a href="orders.html">📦 Orders</a>
+   <a href="cart.html">🛒 Cart</a>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="container">
+  <a href="index.html">Home</a>
+  <a href="shop.html">All Products</a>
+  <a href="shops.html">Local Shops</a>
+  <a href="sell-with-us.html">Sell With Us</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+ </div>
+</nav>
+
+<main class="container">
+ <div class="breadcrumb"><a href="index.html">Home</a> / All Products</div>
+
+ <div class="page-title">
+  <h1>Explore All Products</h1>
+  <p>Discover products from local sellers in one marketplace.</p>
+ </div>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <h3>Filters</h3>
+
+   <div class="filter-group">
+    <h4>Categories</h4>
+    <label><input type="checkbox" name="category" value="fashion"> Fashion</label>
+    <label><input type="checkbox" name="category" value="electronics"> Electronics</label>
+    <label><input type="checkbox" name="category" value="home"> Home & Kitchen</label>
+    <label><input type="checkbox" name="category" value="beauty"> Beauty</label>
+    <label><input type="checkbox" name="category" value="footwear"> Footwear</label>
+    <label><input type="checkbox" name="category" value="grocery"> Daily Essentials</label>
+   </div>
+
+   <div class="filter-group">
+    <h4>Price Range (₹)</h4>
+    <div class="price-inputs">
+     <input id="minPrice" type="number" placeholder="Min">
+     <input id="maxPrice" type="number" placeholder="Max">
+    </div>
+    <button class="apply" id="applyPrice">Apply Price</button>
+   </div>
+
+   <button class="clear" id="clearFilters">Clear all filters</button>
+  </aside>
+
+  <section>
+   <div class="toolbar">
+    <span id="resultCount">Showing products</span>
+    <select id="sort">
+     <option value="default">Sort: Recommended</option>
+     <option value="low">Price: Low to High</option>
+     <option value="high">Price: High to Low</option>
+     <option value="az">Name: A to Z</option>
+    </select>
+   </div>
+
+   <div class="products" id="products"></div>
+  </section>
+ </div>
+</main>
+
+<footer>
+ <div class="container footer">
+  <div>
+   <div class="logo" style="color:white">Abby's <span style="color:#78adf0">Collection</span></div>
+   <p>Your local marketplace. Shop local, shop easy.</p>
+  </div>
+  <div>
+   <a href="about.html">About Us</a><br><br>
+   <a href="contact.html">Contact Us</a><br><br>
+   <a href="sell-with-us.html">Become a Seller</a>
+  </div>
+  <p>© 2026 Abby's Collection. All rights reserved.</p>
+ </div>
+</footer>
+
+<script>
+const products = [
+ {id:1,name:"Classic Everyday Watch",price:799,old:999,category:"fashion",seller:"Sample Local Seller",tag:"Featured",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"},
+ {id:2,name:"Sports Shoes",price:1299,old:1599,category:"footwear",seller:"Sample Local Seller",tag:"Popular",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"},
+ {id:3,name:"Wireless Headphones",price:999,old:1299,category:"electronics",seller:"Sample Local Seller",tag:"New",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"},
+ {id:4,name:"Classic Daily Handbag",price:699,old:899,category:"fashion",seller:"Sample Local Seller",tag:"Featured",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"},
+ {id:5,name:"Home Decor",price:549,old:699,category:"home",seller:"Sample Local Seller",tag:"Popular",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"},
+ {id:6,name:"Skincare Essentials",price:399,old:499,category:"beauty",seller:"Sample Local Seller",tag:"New",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80"}
+];
+
+const productsEl=document.getElementById("products");
+const searchInput=document.getElementById("searchInput");
+const sort=document.getElementById("sort");
+const minPrice=document.getElementById("minPrice");
+const maxPrice=document.getElementById("maxPrice");
+const categoryInputs=[...document.querySelectorAll('input[name="category"]')];
+
+function render(){
+ let list=[...products];
+ const q=searchInput.value.trim().toLowerCase();
+ const selected=categoryInputs.filter(x=>x.checked).map(x=>x.value);
+ const min=minPrice.value===""?0:Number(minPrice.value);
+ const max=maxPrice.value===""?Infinity:Number(maxPrice.value);
+
+ if(q) list=list.filter(p=>(p.name+" "+p.category+" "+p.seller).toLowerCase().includes(q));
+ if(selected.length) list=list.filter(p=>selected.includes(p.category));
+ list=list.filter(p=>p.price>=min&&p.price<=max);
+
+ if(sort.value==="low") list.sort((a,b)=>a.price-b.price);
+ if(sort.value==="high") list.sort((a,b)=>b.price-a.price);
+ if(sort.value==="az") list.sort((a,b)=>a.name.localeCompare(b.name));
+
+ document.getElementById("resultCount").textContent=`Showing ${list.length} sample products`;
+
+ if(!list.length){
+  productsEl.innerHTML='<div class="empty"><h3>No products found</h3><p>Try changing your search or filters.</p></div>';
+  return;
+ }
+
+ productsEl.innerHTML=list.map(p=>`
+  <article class="product">
+   <div class="product-img">
+    <span class="tag">${p.tag}</span>
+    <img src="${p.image}" alt="${p.name}">
+   </div>
+   <div class="product-info">
+    <div class="seller">${p.seller}</div>
+    <h3>${p.name}</h3>
+    <div class="price">₹${p.price.toLocaleString("en-IN")} <span class="old-price">₹${p.old.toLocaleString("en-IN")}</span></div>
+    <div class="delivery">Delivery / pickup options depend on seller</div>
+    <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+   </div>
+  </article>
+ `).join("");
+}
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ let cart=JSON.parse(localStorage.getItem("abbysCart")||"[]");
+ const existing=cart.find(item=>item.id===id);
+ if(existing) existing.quantity=(existing.quantity||1)+1;
+ else cart.push({...product,quantity:1});
+ localStorage.setItem("abbysCart",JSON.stringify(cart));
+ alert(product.name+" added to cart!");
+}
+
+document.getElementById("searchForm").addEventListener("submit",e=>e.preventDefault());
+searchInput.addEventListener("input",render);
+categoryInputs.forEach(x=>x.addEventListener("change",render));
+sort.addEventListener("change",render);
+document.getElementById("applyPrice").addEventListener("click",render);
+document.getElementById("clearFilters").addEventListener("click",()=>{
+ categoryInputs.forEach(x=>x.checked=false);
+ minPrice.value="";
+ maxPrice.value="";
+ searchInput.value="";
+ sort.value="default";
+ render();
+});
+
+const params=new URLSearchParams(location.search);
+searchInput.value=params.get("q")||"";
+const category=params.get("category");
+if(category) {
+ const checkbox=categoryInputs.find(x=>x.value===category);
+ if(checkbox) checkbox.checked=true;
+}
+render();
+</script>
+</body>
+</html>
