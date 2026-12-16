@@ -1,0 +1,169 @@
+
+/* ABBY'S COLLECTION - COMMON WEBSITE DESIGN */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #17233c;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Announcement */
+.ac-topbar {
+  background: #102c68;
+  color: white;
+  text-align: center;
+  padding: 9px;
+  font-size: 13px;
+}
+
+/* Header */
+.ac-header {
+  background: white;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px #0000000b;
+}
+
+.ac-logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #103477;
+  white-space: nowrap;
+}
+
+.ac-logo span {
+  color: #f49b26;
+}
+
+.ac-search {
+  display: flex;
+  flex: 1;
+  max-width: 550px;
+}
+
+.ac-search input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px 0 0 7px;
+  outline: none;
+}
+
+.ac-search button {
+  background: #123775;
+  color: white;
+  border: 0;
+  padding: 0 20px;
+  border-radius: 0 7px 7px 0;
+  cursor: pointer;
+}
+
+.ac-links {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ac-logout {
+  border: 0;
+  background: #eef2fa;
+  color: #153878;
+  padding: 10px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Navigation */
+.ac-nav {
+  background: white;
+  padding: 13px 5%;
+  display: flex;
+  gap: 27px;
+  overflow-x: auto;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.ac-nav a:hover {
+  color: #f29b25;
+}
+
+/* Common buttons */
+.ac-btn {
+  display: inline-block;
+  background: #f5a12c;
+  color: #17233c;
+  padding: 13px 23px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+/* Footer */
+.ac-footer {
+  background: #0b1d42;
+  color: white;
+  padding: 40px 5%;
+  margin-top: 50px;
+}
+
+.ac-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.ac-footer p {
+  color: #c6d1e7;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.ac-footer a {
+  color: #dce6ff;
+}
+
+.ac-footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #c6d1e7;
+}
+
+/* Mobile */
+@media(max-width: 650px) {
+  .ac-header {
+    padding: 14px 5%;
+  }
+
+  .ac-logo {
+    font-size: 21px;
+  }
+
+  .ac-links {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .ac-nav {
+    gap: 20px;
+  }
+}
