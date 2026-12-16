@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store | Abby's Collection</title>
+<style>
+:root{--blue:#1558b0;--dark:#102b50;--light:#f4f7fb;--text:#202b3c;--muted:#718096;--border:#e6ebf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--text)}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.container{width:min(1200px,94%);margin:auto}
+.top{background:var(--dark);color:white;text-align:center;padding:9px;font-size:12px}
+header{border-bottom:1px solid var(--border)}
+.head{display:flex;align-items:center;gap:24px;padding:17px 0}
+.logo{font-size:23px;font-weight:800;color:var(--blue);white-space:nowrap}
+.logo span{color:var(--dark)}
+.search{display:flex;flex:1;height:42px;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#f5f7fa}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 13px}
+.search button{background:var(--blue);color:white;border:0;padding:0 18px}
+.links{display:flex;gap:17px;font-size:12px;font-weight:bold}
+nav{border-bottom:1px solid var(--border);overflow:auto}
+nav .container{display:flex;gap:25px;padding:13px 0;white-space:nowrap;font-size:13px;font-weight:bold}
+.breadcrumb{padding:20px 0;font-size:12px;color:var(--muted)}
+.banner{height:210px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(90deg,#102b50,#276fc0)}
+.banner img{width:100%;height:100%;object-fit:cover;opacity:.4}
+.banner h1{position:absolute;left:35px;bottom:30px;color:white;font-size:30px}
+.profile{display:flex;align-items:center;gap:17px;padding:23px 0;border-bottom:1px solid var(--border)}
+.avatar{width:75px;height:75px;border-radius:12px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-size:28px;font-weight:bold}
+.profile h2{font-size:21px;color:var(--dark);margin-bottom:6px}
+.profile p{font-size:12px;color:var(--muted);line-height:1.6}
+.profile-tag{margin-left:auto;background:#edf6f1;color:#25734c;padding:7px 10px;border-radius:5px;font-size:11px}
+.description{padding:18px 0;color:var(--muted);font-size:13px;line-height:1.7}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:15px 0 60px}
+.sidebar{border:1px solid var(--border);border-radius:8px;padding:18px;height:max-content}
+.sidebar h3{font-size:15px;margin-bottom:15px}
+.sidebar label{display:flex;gap:8px;margin:14px 0;font-size:12px;color:#536174}
+.sidebar input{accent-color:var(--blue)}
+.clear{background:none;border:0;color:var(--blue);cursor:pointer;font-size:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.toolbar h3{font-size:19px;color:var(--dark)}
+.toolbar select{padding:9px;border:1px solid var(--border);border-radius:5px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.product-img{height:190px;background:#f4f6f9}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.info{padding:13px}
+.info small{color:var(--muted);font-size:11px}
+.info h4{font-size:14px;margin:8px 0}
+.price{font-weight:bold;color:var(--dark);font-size:17px}
+.add{width:100%;padding:10px;margin-top:12px;border:0;border-radius:5px;background:var(--blue);color:white;font-size:12px;font-weight:bold;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted);border:1px dashed var(--border)}
+footer{background:#0b1e36;color:white;padding:30px 0}
+footer p{font-size:12px;color:#afbed1;margin-top:8px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){
+ .head{flex-wrap:wrap;gap:12px}.logo{font-size:20px}.links{margin-left:auto;gap:10px;font-size:11px}
+ .search{flex-basis:100%;order:3}
+ nav .container{gap:18px}
+ .banner{height:165px}.banner h1{left:20px;bottom:20px;font-size:23px}
+ .profile{gap:12px}.avatar{width:58px;height:58px}.profile h2{font-size:17px}
+ .profile-tag{font-size:9px;padding:6px}
+ .toolbar{align-items:flex-start;flex-direction:column}
+ .product-img{height:145px}.info{padding:10px}.info h4{font-size:12px}
+ .price{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="top">Discover local businesses on Abby's Collection</div>
+<header>
+ <div class="container head">
+  <a href="index.html" class="logo">Abby's <span>Collection</span></a>
+  <form class="search" id="searchForm">
+   <input id="search" placeholder="Search products in this store...">
+   <button>Search</button>
+  </form>
+  <div class="links">
+   <a href="login.html">👤 Account</a>
+   <a href="orders.html">📦 Orders</a>
+   <a href="cart.html">🛒 Cart</a>
+  </div>
+ </div>
+</header>
+<nav><div class="container">
+ <a href="index.html">Home</a><a href="shop.html">All Products</a>
+ <a href="shops.html">Local Shops</a><a href="sell-with-us.html">Sell With Us</a>
+</div></nav>
+
+<main class="container">
+ <div class="breadcrumb"><a href="index.html">Home</a> / <a href="shops.html">Shops</a> / Store</div>
+
+ <div class="banner">
+  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85" alt="Store banner">
+  <h1 id="bannerName">Your Store Name</h1>
+ </div>
+
+ <section class="profile">
+  <div class="avatar" id="avatar">S</div>
+  <div>
+   <h2 id="storeName">Sample Local Store</h2>
+   <p id="storeCategory">Fashion & Clothing</p>
+   <p id="storeLocation">📍 Mumbra, Thane</p>
+  </div>
+  <span class="profile-tag">Local Seller</span>
+ </section>
+
+ <p class="description" id="description">
+  Welcome to our store. Explore our collection of products available on Abby's Collection.
+ </p>
+
+ <section class="layout">
+  <aside class="sidebar">
+   <h3>Categories</h3>
+   <label><input type="checkbox" value="fashion"> Fashion</label>
+   <label><input type="checkbox" value="electronics"> Electronics</label>
+   <label><input type="checkbox" value="home"> Home</label>
+   <label><input type="checkbox" value="beauty"> Beauty</label>
+   <label><input type="checkbox" value="footwear"> Footwear</label>
+   <button class="clear" id="clear">Clear filters</button>
+  </aside>
+
+  <div>
+   <div class="toolbar">
+    <h3>Store Products</h3>
+    <select id="sort">
+     <option value="default">Recommended</option>
+     <option value="low">Price: Low to High</option>
+     <option value="high">Price: High to Low</option>
+    </select>
+   </div>
+   <div class="grid" id="products"></div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="container">
+ <div class="logo" style="color:white">Abby's <span style="color:#78adf0">Collection</span></div>
+ <p>Your local marketplace. Shop local, shop easy.</p>
+</div></footer>
+
+<script>
+const store={
+ name:"Sample Local Store",
+ category:"Fashion & Clothing",
+ location:"Mumbra, Thane",
+ description:"Welcome to our store! Discover our collection of products and shop conveniently through Abby's Collection.",
+ banner:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85",
+ products:[
+  {id:101,name:"Classic Everyday Watch",price:799,category:"fashion",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"},
+  {id:102,name:"Sports Shoes",price:1299,category:"footwear",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"},
+  {id:103,name:"Wireless Headphones",price:999,category:"electronics",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"},
+  {id:104,name:"Classic Handbag",price:699,category:"fashion",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"},
+  {id:105,name:"Home Decor",price:549,category:"home",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"},
+  {id:106,name:"Skincare Essentials",price:399,category:"beauty",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80"}
+ ]
+};
+
+document.getElementById("storeName").textContent=store.name;
+document.getElementById("bannerName").textContent=store.name;
+document.getElementById("storeCategory").textContent=store.category;
+document.getElementById("storeLocation").textContent="📍 "+store.location;
+document.getElementById("description").textContent=store.description;
+document.getElementById("avatar").textContent=store.name.charAt(0).toUpperCase();
+document.querySelector(".banner img").src=store.banner;
+
+const grid=document.getElementById("products");
+const search=document.getElementById("search");
+const sort=document.getElementById("sort");
+const checks=[...document.querySelectorAll('input[type="checkbox"]')];
+
+function render(){
+ let list=[...store.products];
+ const q=search.value.toLowerCase().trim();
+ const selected=checks.filter(c=>c.checked).map(c=>c.value);
+ if(q)list=list.filter(p=>p.name.toLowerCase().includes(q));
+ if(selected.length)list=list.filter(p=>selected.includes(p.category));
+ if(sort.value==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort.value==="high")list.sort((a,b)=>b.price-a.price);
+
+ if(!list.length){
+  grid.innerHTML='<div class="empty">No products found. Try another filter.</div>';
+  return;
+ }
+ grid.innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="product-img"><img src="${p.image}" alt="${p.name}"></div>
+  <div class="info">
+   <small>${store.name}</small>
+   <h4>${p.name}</h4>
+   <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+   <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+  </div>
+ </article>`).join("");
+}
+
+function addToCart(id){
+ const product=store.products.find(p=>p.id===id);
+ let cart=JSON.parse(localStorage.getItem("abbysCart")||"[]");
+ const existing=cart.find(p=>p.id===id);
+ if(existing)existing.quantity=(existing.quantity||1)+1;
+ else cart.push({...product,quantity:1,storeName:store.name});
+ localStorage.setItem("abbysCart",JSON.stringify(cart));
+ alert(product.name+" added to cart!");
+}
+
+document.getElementById("searchForm").addEventListener("submit",e=>e.preventDefault());
+search.addEventListener("input",render);
+sort.addEventListener("change",render);
+checks.forEach(c=>c.addEventListener("change",render));
+document.getElementById("clear").addEventListener("click",()=>{
+ checks.forEach(c=>c.checked=false);
+ search.value="";
+ render();
+});
+render();
+</script>
+</body>
+</html>
